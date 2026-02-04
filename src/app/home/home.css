@@ -1,0 +1,472 @@
+.hero-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, rgb(10, 10, 10) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  background: radial-gradient(
+    circle at center,
+    rgba(253, 90, 0, 0.3) 0%,
+    rgba(253, 90, 0, 0.15) 0.1%,
+    rgba(253, 90, 0, 0.05) 40%,
+    transparent 70%
+  );
+  top: 0px;
+  left: 20px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.circleShadow {
+  content: '';
+  position: absolute;
+  background: radial-gradient(
+    circle at center,
+    rgba(253, 89, 0, 0.185) 0%,
+    rgba(253, 89, 0, 0.095) 0.1%,
+    rgba(253, 89, 0, 0.04) 40%,
+    transparent 70%
+  );
+  top: 100px;
+  left: 500px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.badge-custom {
+  background-color: rgba(139, 69, 19, 0.3);
+  border: 1px solid rgba(255, 140, 0, 0.4);
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.badge-custom .dot {
+  width: 8px;
+  height: 8px;
+  background-color: rgb(255, 140, 0);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.highlight-text {
+  color: rgb(255, 140, 0);
+}
+
+.btn-primary-custom {
+  background: linear-gradient(45deg, rgb(247, 112, 21) 5%, rgb(236, 91, 13) 100%);
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-primary-custom:hover {
+  transform: translate(-2px, -1px);
+}
+.btn-primary-custom:hover i {
+  transform: translateX(-1.5px);
+}
+.btn-outline-custom {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  color: rgb(255, 255, 255);
+  background-color: transparent;
+}
+
+.btn-outline-custom:hover {
+  border-color: rgb(255, 105, 0);
+  background-color: rgb(45, 25, 11);
+  color: rgb(255, 105, 0);
+}
+
+.stat-card {
+  height: 120px !important;
+  background-color: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: scale(105%);
+  border-color: rgba(255, 140, 0, 0.3);
+}
+
+.stat-icon {
+  color: rgb(255, 105, 0);
+  font-size: 1.1rem;
+}
+
+.stat-number {
+  color: rgb(255, 140, 0);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.choosenarticles {
+  background: rgb(10, 10, 10);
+}
+.choosenarticles-title {
+  font-size: 3rem;
+  font-weight: 900;
+}
+.showallBtn {
+  background: rgb(248, 81, 0);
+}
+
+.blog-card {
+  background: linear-gradient(to left, transparent 40%, rgba(20, 20, 20, 0.95) 40%);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  min-height: 44vh !important;
+}
+
+.blog-card:hover {
+  border: 1px solid rgba(253, 90, 0, 0.15);
+}
+
+.blog-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.blog-card-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 20px 20px 0;
+  transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-card-image {
+  transform: scale(1.05);
+}
+
+.category-badge {
+  background-color: rgb(253, 90, 0);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  padding: 8px 16px;
+  box-shadow: 0 4px 15px rgba(253, 90, 0, 0.3);
+  transition: all 0.3s ease;
+  width: fit-content;
+}
+
+.category-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(253, 90, 0, 0.5);
+}
+
+.category-badge i {
+  font-size: 0.75rem;
+}
+
+.time-badge {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+}
+
+.time-badge:hover {
+  border-color: rgba(253, 90, 0, 0.5);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.time-badge i {
+  font-size: 0.9rem;
+}
+.category {
+  color: rgba(253, 89, 0);
+}
+.blog-title {
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.blog-card:hover .blog-title {
+  color: rgb(253, 90, 0);
+}
+
+.blog-description {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgb(38, 38, 38);
+  transition: all 0.3s ease;
+}
+
+.author-name {
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.author-date {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.read-more-link {
+  color: rgb(253, 90, 0);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.read-more-link:hover {
+  color: rgb(253, 110, 30);
+  transform: translateX(-5px);
+}
+.read-more-link i {
+  transition: transform 0.4s ease;
+  display: inline-block;
+}
+
+.read-more-link:hover i {
+  transform: translateX(-3px);
+}
+
+@media (max-width: 768px) {
+  .blog-card {
+    background: rgba(20, 20, 20, 0.95);
+    min-height: auto;
+  }
+  .blog-card-image {
+    position: relative;
+
+    border-radius: 20px 20px 0 0;
+  }
+
+  .category-badge {
+    top: 10px;
+    left: 10px;
+  }
+
+  .blog-title {
+    font-size: 1.5rem;
+  }
+
+  .blog-description {
+    font-size: 0.9rem;
+  }
+
+  .read-more-link {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .blog-title {
+    font-size: 1.25rem;
+  }
+
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .author-name,
+  .author-date {
+    font-size: 0.85rem;
+  }
+}
+.showall a {
+  text-decoration: none;
+  color: rgb(248, 81, 0);
+}
+
+.recenetlyarticles {
+  background: rgb(10, 10, 10);
+}
+
+.custom-card {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  border: none;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 250px;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  color: #999;
+}
+
+.card-meta i {
+  color: #666;
+}
+
+.card-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.card-description {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.card-footer-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #444;
+}
+
+.author-details h6 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.author-details p {
+  color: #777;
+  font-size: 12px;
+  margin: 0;
+}
+
+.arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #333;
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.arrow-btn:hover {
+  background-color: #444;
+}
+.discoverArticles {
+  background: rgb(17, 17, 17);
+}
+.square-icon{
+  width: 45px;
+  height: 45px;
+  background: rgb(46,30,20);
+  color: rgb(255,105,0);
+  border-color:rgb(65,36,18) !important ;
+  font-size: 1.2rem;
+}

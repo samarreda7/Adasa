@@ -1,0 +1,98 @@
+<div>
+    <div class="blog py-5">
+        <div class="d-flex justify-content-center pt-5 mb-5">
+            <span class="badge badge-custom px- py-2 d-flex align-items-center gap-2">
+                <span> مدونتنا</span>
+                <i class="fa-solid fa-book"></i>
+                <span class="dot"></span>
+
+            </span>
+        </div>
+        <div class="text-center text-white mb-4 z-3 position-relative">
+            <h1 class="display-3 fw-bold mb-3">
+                استكشف <span class="highlight-text"> مقالاتنا</span>
+            </h1>
+        </div>
+        <div class="text-center mb-5 px-3 z-3 position-relative">
+            <p class="lead text-white-50 mx-auto" style="max-width: 800px;">
+                اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+            </p>
+        </div>
+    </div>
+    <div class="Articles py-5">
+        <!-- Filter Section -->
+        <div class="container px-md-5 px-2 mb-4">
+            <div class="row">
+                <!-- Search Box -->
+                <div class="col-lg-4 col-12">
+                    <div class="input-group">
+                        <input type="text" class="form-control search-input" placeholder="ابحث في المقالات...">
+                    </div>
+                </div>
+                <!-- Categories Filter -->
+                <div class="col-lg-8 col-12 mb-3 mb-lg-0">
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                       
+          
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <div class="container px-md-5 px-2 ">
+            <p class="text-white">عرض 28 مقالة</p>
+            <div class="row py-5">
+                @for (article of paginatedArticles; track article.id) {
+                <div class="col-md-6 col-lg-4 col-12  px-3 mb-4">
+                    <div class="card custom-card">
+                        <div class="card-img-wrapper">
+                            <img [src]="article.image" alt="Camera Equipment">
+                            <span class="card-badge">{{article.category}}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span><i class="far fa-clock"></i> {{article.readTime}} </span>
+                                <span>•</span>
+                                <span>{{article.date}}</span>
+                            </div>
+                            <h5 class="card-title">{{article.title}}</h5>
+                            <p class="card-description">{{article.excerpt}}</p>
+                            <div class="card-footer-custom">
+                                <div class="author-info">
+                                    <img [src]="article.author.avatar" alt="Author" class="author-avatar">
+                                    <div class="author-details">
+                                        <h6> {{article.author.name}}</h6>
+                                        <p>{{article.author.role}} </p>
+                                    </div>
+                                </div>
+                                <button class="arrow-btn">
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+
+            <div class="pagination-wrapper d-flex justify-content-center align-items-center gap-2 pb-5">
+                <button class="pagination-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                @for (page of pages; track page) {
+                <button class="pagination-number" [class.active]="currentPage === page" (click)="goToPage(page)">
+                    {{page}}
+                </button>
+                }
+
+                <button class="pagination-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <p class="text-center text-white-50 pb-4">صفحة {{currentPage}} من {{totalPages}}</p>
+        </div>
+    </div>
+</div>

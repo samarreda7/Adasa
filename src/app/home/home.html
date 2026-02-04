@@ -1,0 +1,280 @@
+<div class="overflow-hidden">
+    <div class="hero-section py-5">
+        <div class="circleShadow"></div>
+        <div class="container position-relative" style="z-index: 1;">
+            <!-- Badge -->
+            <div class="d-flex justify-content-center pt-5 mb-5">
+                <span class="badge badge-custom px-4 py-2 d-flex align-items-center gap-2">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span>مرحباً بك في عدستنا</span>
+                </span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="text-center text-white mb-4">
+                <h1 class="display-3 fw-bold mb-3">
+                    اكتشف <span class="highlight-text">فن</span>
+                    <br>
+                    التصوير الفوتوغرافي
+                </h1>
+            </div>
+
+            <!-- Subheading -->
+            <div class="text-center mb-5">
+                <p class="lead text-white-50">
+                    انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في التصوير
+                </p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-center gap-3 mb-5 flex-wrap">
+                <button class="btn btn-primary-custom px-4 py-3 d-flex align-items-center gap-2 text-white">
+                    <span>استكشف المقالات</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="btn btn-outline-custom px-4 py-3 d-flex align-items-center gap-2">
+                    <i class="fas fa-info-circle"></i>
+                    <span>اعرف المزيد</span>
+                </button>
+            </div>
+
+            <div
+                class="d-flex column-gap-3 flex-wrap flex-md-nowrap row-gap-3  justify-content-center align-items-center mt-5 pt-5 px-lg-5">
+                <div class="col-5 col-lg-2 col-md-2">
+                    <div class="stat-card p-4 text-center h-100">
+                        <i class="fas fa-newspaper stat-icon mb-1"></i>
+                        <div class="stat-number">50+</div>
+                        <div class="text-white-50 ">مقالة</div>
+                    </div>
+                </div>
+                <div class="col-5 col-lg-2 col-md-2">
+                    <div class="stat-card p-4 text-center h-100">
+                        <i class="fas fa-users stat-icon mb-1"></i>
+                        <div class="stat-number">10ألف+</div>
+                        <div class="text-white-50 ">قارئ</div>
+                    </div>
+                </div>
+                <div class="col-5 col-lg-2 col-md-2">
+                    <div class="stat-card p-4 text-center h-100">
+                        <i class="fas fa-folder-open stat-icon mb-1"></i>
+                        <div class="stat-number">4</div>
+                        <div class="text-white-50 ">تصنيفات</div>
+                    </div>
+                </div>
+                <div class="col-5 col-lg-2 col-md-2">
+                    <div class="stat-card p-4 text-center h-100">
+                        <i class="fas fa-pen-nib stat-icon mb-1"></i>
+                        <div class="stat-number">6</div>
+                        <div class="text-white-50 ">كاتب</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="choosenarticles py-3 ">
+        <div class="container px-5">
+            <span class="badge badge-custom px-4 py-2 d-flex align-items-center gap-2">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span>مميز</span>
+            </span>
+            <h2 class="choosenarticles-title text-white mt-4">مقالات مختارة</h2>
+            <div class="d-flex justify-content-between align-items-center px-4">
+                <p class="text-white-50">محتوى منتقى لبدء رحلة تعلمك</p>
+                <button class="showallBtn btn p-2 text-white fw-semibold ">
+                    عرض الكل >
+                </button>
+            </div>
+
+        </div>
+
+        <div class="row justify-content-center row-gap-3 my-5 px-md-0 px-4">
+            @for (article of articles; track $index) {
+            <div class="col-lg-10">
+                <div class="blog-card position-relative d-flex flex-wrap flex-md-nowrap" [attr.data-id]="article.id ">
+
+                    <div class="col-md  -6 col-12">
+                        <div class="blog-card-image">
+                            <img [src]="article.image" [alt]="article.author" class="w-100 h-100 object-fit-cover">
+                            <span class="category-badge px-3 py-2">
+                                <i class="fa-solid fa-star"></i>
+                                مميز
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="blog-card-content pt-4 px-md-5 px-3   col-md  -6 col-12">
+                        <div class="row ">
+
+                            <div class="mb-3">
+                                <span class="category">{{article.category}}</span>
+                                <span class="time-badge px-3 py-2">
+                                    <i class="fa-regular fa-clock"></i>
+                                    {{article.readTime}}
+                                </span>
+                            </div>
+
+                            <h2 class="blog-title mb-3">
+                                {{article.title}}
+                            </h2>
+
+                            <p class="blog-description">
+                                {{article.excerpt}}
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center my-4  ">
+                                <div class="author-info">
+                                    <div class="text-end">
+                                        <p class="author-name">سالم أحمد</p>
+                                        <p class="author-date">{{article.date}}</p>
+                                    </div>
+                                    <img [src]="article.author.avatar" [alt]="article.author" class="author-avatar">
+                                </div>
+                                <a href="#" class="read-more-link">
+                                    اقرأ المقال
+                                    <i class="fa-solid fa-arrow-left-long"></i> </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            }
+        </div>
+
+
+    </div>
+    <div class="discoverArticles    ">
+        <div class="container px-5">
+            <div class="d-flex justify-content-center pt-5 mb-5">
+                <span class="badge badge-custom px-4 py-2 d-flex align-items-center gap-2">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span>التصنيفات</span>
+                </span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="text-center text-white mb-4">
+                <p class="display-6 fw-bold mb-3">
+                    استكشف حسب الموضوع
+
+                </p>
+            </div>
+
+            <!-- Subheading -->
+            <div class="text-center mb-5">
+                <p class="text-white-50">
+                    اعثر على محتوى مصمم حسب اهتماماتك
+                </p>
+            </div>
+            <div class="d-flex align-items-center flex-wrap">
+                <div class="col-3 p-3">
+                    <div class="border border-1 border-white border-opacity-25 rounded-4 p-3">
+                        <div
+                            class="border border-1 square-icon rounded-3 d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+                        <p class="text-white fw-bold mt-4">إضاءة</p>
+                        <p class="text-white-50"> {{lightingCount}} مقالة</p>
+                    </div>
+                </div>
+                <div class="col-3 p-3">
+                    <div class="border border-1 border-white border-opacity-25 rounded-4 p-3">
+                        <div
+                            class="border border-1 square-icon rounded-3 d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <p class="text-white fw-bold mt-4">بورتريه</p>
+                        <p class="text-white-50"> {{portraitCount}} مقالة</p>
+                    </div>
+                </div>
+                <div class="col-3 p-3">
+                    <div class="border border-1 border-white border-opacity-25 rounded-4 p-3">
+                        <div
+                            class="border border-1 square-icon rounded-3 d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                        </div>
+                        <p class="text-white fw-bold mt-4">مناظر طبيعيه</p>
+                        <p class="text-white-50"> {{landscapeCount}} مقالة</p>
+                    </div>
+                </div>
+                <div class="col-3 p-3">
+                    <div class="border border-1 border-white border-opacity-25 rounded-4 p-3">
+                        <div
+                            class="border border-1 square-icon rounded-3 d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <p class="text-white fw-bold mt-4">تقنيات</p>
+                        <p class="text-white-50"> {{techniquesCount}} مقالة</p>
+                    </div>
+                </div>
+                <div class="col-3 p-3">
+                    <div class="border border-1 borde   r-white border-opacity-25 rounded-4 p-3">
+                        <div
+                            class="border border-1 square-icon rounded-3 d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+                        <p class="text-white fw-bold mt-4">معدات</p>
+                        <p class="text-white-50"> {{equipmentCount}} مقالة</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="recenetlyarticles">
+        <div class="container px-md-5 px-2">
+            <span class="badge badge-custom px-4 py-2 d-flex align-items-center gap-2">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span>مميز</span>
+            </span>
+            <h2 class="choosenarticles-title text-white mt-4">أحدث المقالات</h2>
+            <div class="d-flex justify-content-between align-items-center px-4">
+                <p class="text-white-50">محتوى جديد طازج من المطبعة</p>
+                <button class="showall btn p-2 fw-semibold ">
+                    <a href="" routerLink="/blog"> عرض جميع المقالات >
+                    </a>
+                </button>
+            </div>
+            <div class="row py-5">
+                @for (article of recentlyArticles; track $index) {
+                <div class="col-md-6 col-lg-4 col-12  px-3 mb-4">
+                    <div class="card custom-card">
+                        <div class="card-img-wrapper">
+                            <img [src]="article.image" alt="Camera Equipment">
+                            <span class="card-badge">{{article.category}}</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span><i class="far fa-clock"></i> {{article.readTime}} </span>
+                                <span>•</span>
+                                <span>{{article.date}}</span>
+                            </div>
+                            <h5 class="card-title">{{article.title}}</h5>
+                            <p class="card-description">{{article.excerpt}}</p>
+                            <div class="card-footer-custom">
+                                <div class="author-info">
+                                    <img [src]="article.author.avatar" alt="Author" class="author-avatar">
+                                    <div class="author-details">
+                                        <h6> {{article.author.name}}</h6>
+                                        <p>{{article.author.role}} </p>
+                                    </div>
+                                </div>
+                                <button class="arrow-btn">
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
