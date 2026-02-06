@@ -32,16 +32,14 @@
                 <!-- Categories Filter -->
                 <div class="col-lg-8 col-12 mb-3 mb-lg-0">
                     <div class="d-flex flex-wrap gap-2 align-items-center">
-                       
-          
+
+
                     </div>
                 </div>
-
-
             </div>
         </div>
         <div class="container px-md-5 px-2 ">
-            <p class="text-white">عرض 28 مقالة</p>
+            <p class="text-white">عرض {{ArticlesCount}} مقالة</p>
             <div class="row py-5">
                 @for (article of paginatedArticles; track article.id) {
                 <div class="col-md-6 col-lg-4 col-12  px-3 mb-4">

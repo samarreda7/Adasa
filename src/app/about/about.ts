@@ -1,20 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-
-interface Author {
-  name: string;
-  avatar: string;
-  role: string;
-}
-
-interface Post {
-  author: Author;
-  [key: string]: any;
-}
-
-interface SiteData {
-  posts: Post[];
-}
+import {
+  AfterViewInit,
+  afterNextRender,
+  ChangeDetectorRef,
+  Component,
+  inject,
+} from '@angular/core';
+import { Posts, SiteData } from '../posts';
+import { Author } from '../article';
 
 @Component({
   selector: 'app-about',
@@ -23,16 +16,33 @@ interface SiteData {
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
-export class About implements OnInit {
+export class About {
   authors: Author[] = [];
+  private readonly productService = inject(Posts);
+  private cdr = inject(ChangeDetectorRef);
 
+  constructor() {
+    afterNextRender(() => {
+      this.getAuthors();
+    });
+  }
 
-  ngOnInit(): void {
-    fetch('data/data.json')
-      .then((res) => res.json())
-      .then((data: SiteData) => {
-        this.authors = data.posts.map((post) => post.author);
-      })
-      .catch(console.error);
+  getAuthors(): void {
+    this.productService.getProducts().subscribe({
+      next: (data: SiteData) => {
+        const authorsMap = new Map<string, Author>();
+        data.posts.forEach((post) => {
+          if (!authorsMap.has(post.author.name)) {
+            authorsMap.set(post.author.name, post.author);
+          }
+        });
+        this.authors = Array.from(authorsMap.values());
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error loading data:', error);
+        this.cdr.detectChanges();
+      },
+    });
   }
 }
