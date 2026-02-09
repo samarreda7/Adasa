@@ -1,0 +1,177 @@
+.notfound {
+  background-color: #0a0a0a;
+  position: relative;
+  overflow-x: hidden;
+}
+.circleShadow {
+  content: '';
+  position: absolute;
+  background: radial-gradient(
+    circle at center,
+    rgba(253, 89, 0, 0.185) 0%,
+    rgba(253, 89, 0, 0.095) 0.1%,
+    rgba(253, 89, 0, 0.04) 40%,
+    transparent 70%
+  );
+  top: 100px;
+  left: 350px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.notfound::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 45px 45px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+.error-number {
+  font-size: 12rem;
+  color: #ff8c00;
+  font-weight: 900;
+  letter-spacing: -10px;
+  line-height: 1;
+}
+.icon-container {
+  width: 200px;
+  height: 200px;
+}
+.sad-face-circle {
+  width: 140px;
+  height: 140px;
+  background: rgba(90, 60, 30, 0.4);
+  border-radius: 50%;
+  border: 3px solid rgba(90, 60, 30, 0.6);
+  position: relative;
+}
+
+.sad-face-inner {
+  width: 90px;
+  height: 90px;
+  background: rgba(60, 40, 20, 0.8);
+  border-radius: 50%;
+  border: 2px solid rgba(80, 50, 25, 0.8);
+}
+.sad-face-icon {
+  font-size: 3.5rem;
+  color: #ff8c00;
+}
+.orbit-dot {
+  position: absolute;
+
+  border-radius: 50%;
+  animation: orbit 4s linear infinite;
+}
+
+.orbit-dot-1 {
+  width: 20px;
+  height: 20px;
+  background: #ff8c00;
+  top: 0;
+  right: 25px;
+}
+
+.orbit-dot-2 {
+  width: 14px;
+  height: 14px;
+  background: #ffb020;
+  bottom: 55px;
+  left: 30px;
+  animation-delay: 2s;
+}
+
+@keyframes orbit {
+  0% {
+    transform: translateY(-30px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-30px);
+  }
+}
+
+.main-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 1rem;
+  color: #999;
+  line-height: 1.8;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.home-btn {
+  background: linear-gradient(45deg, rgb(247, 112, 21) 5%, rgb(236, 91, 13) 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-3px);
+}
+
+.browse-btn {
+  border: 2px solid rgb(51, 51, 51);
+  background: transparent;
+  color: rgb(255, 255, 255);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.browse-btn:hover {
+  border-color: rgb(228,106,20) ;
+  background: rgb(40,24,11);
+  color: rgb(228,106,20);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .error-number {
+    font-size: 8rem;
+    letter-spacing: -5px;
+  }
+
+  .icon-container {
+    width: 160px;
+    height: 160px;
+  }
+
+  .sad-face-circle {
+    width: 120px;
+    height: 120px;
+  }
+
+  .sad-face-inner {
+    width: 75px;
+    height: 75px;
+  }
+
+  .main-title {
+    font-size: 1.5rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+}

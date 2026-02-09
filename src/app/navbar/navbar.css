@@ -6,7 +6,8 @@
   color: rgb(108, 63, 15) !important;
 }
 .Navbar-Bg {
-  background: rgb(22, 22, 22) !important;
+  background: rgb(10,10,10)!important;
+  border-bottom: .5px solid rgba(255, 255, 255, 0.103);
   z-index: 5000;
 }
 .active {
